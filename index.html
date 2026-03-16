@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sharone ✦</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;800&display=swap');
+        :root { --main-pink:#ff0054; }
+        body,html{ margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#000; font-family:'Montserrat',sans-serif; color:white; perspective:1500px; }
+        
+        #canvas{ position:fixed; top:0; left:0; z-index:1; }
+        #stage{ position:absolute; width:100%; height:100%; display:flex; justify-content:center; align-items:center; transform-style:preserve-3d; z-index:5; }
+        
+        .carousel{ position:relative; width:170px; height:240px; transform-style:preserve-3d; animation:rotateOrbit 25s linear infinite; }
+        @keyframes rotateOrbit{ from{ transform:rotateY(0deg);} to{ transform:rotateY(360deg);} }
+
+        .photo-card{ position:absolute; width:100%; height:100%; border:3px solid white; border-radius:12px; overflow:hidden; cursor:pointer; transition:0.8s; box-shadow:0 0 30px rgba(255,0,84,0.6); background: #000; }
+        
+        /* Updated for Images */
+        .photo-card img{ width:100%; height:100%; object-fit:cover; pointer-events: none; }
+
+        .photo-card.expanded{ transform:rotateY(0deg) translateZ(400px) scale(1.6) !important; z-index:5000; box-shadow:0 0 80px #ff0054; }
+        .p1{ transform:rotateY(0deg) translateZ(260px);}
+        .p2{ transform:rotateY(120deg) translateZ(260px);}
+        .p3{ transform:rotateY(240deg) translateZ(260px);}
+
+        .center-content{ position:relative; z-index:100; display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; text-align:center; }
+        .name-heading{ font-family:'Dancing Script',cursive; font-size:5.5rem; background:linear-gradient(to right,#ff0054,#ffbd00,#ff0054); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-size:200% auto; animation:rainbow 3s linear infinite; }
+        @keyframes rainbow{ to{ background-position:200% center;} }
+        
+        button{ padding:18px 45px; font-size:1.2rem; background:#ff0054; color:white; border:none; border-radius:50px; cursor:pointer; font-weight:800; margin-top:25px; box-shadow:0 0 25px #ff0054; transition:0.3s; }
+        button:hover{ transform:scale(1.1); }
+
+        #letter{ display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.5); color:white; width:85%; max-width:420px; padding:30px; border-radius:20px; z-index:1000; text-align:center; box-shadow:0 0 60px #ff0054; }
+        .heart{ position:fixed; font-size:22px; animation:fall 4s linear forwards; pointer-events:none; }
+        @keyframes fall{ 0%{ transform:translateY(-20px); opacity:1;} 100%{ transform:translateY(100vh); opacity:0;} }
+        #foreverDisplay { font-family: 'Dancing Script', cursive; font-size: 2.2rem; margin-top: 20px; color: #ffbd00; text-shadow: 0 0 10px #ff0054; min-height: 40px; }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div id="stage">
+        <div class="carousel" id="carousel">
+            <div class="photo-card p1" onclick="expandPhoto(this)"><img src="photo1.jpg" alt="Photo 1"></div>
+            <div class="photo-card p2" onclick="expandPhoto(this)"><img src="photo3.jpg" alt="Photo 3"></div>
+            <div class="photo-card p3" onclick="expandPhoto(this)"><img src="photo4.jpg" alt="Photo 4"></div>
+        </div>
+    </div>
+
+    <div class="center-content" id="ui">
+        <h1 class="name-heading">Sharone</h1>
+        <button onclick="startEverything()">PRESS ME ❤️</button>
+    </div>
+
+    <div id="letter">
+        <h2 style="font-family:'Dancing Script'; color:#ff0054;">To Sharone…</h2>
+        <div id="message" style="margin:15px 0;"></div>
+        <button id="finalBtn" onclick="finalConfession()">PRESS ME ❤️</button>
+    </div>
+
+    <audio id="music" loop><source src="yourmusic.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        const canvas=document.getElementById('canvas');
+        const ctx=canvas.getContext('2d');
+        let stars=[];
+        function initStars(){
+            canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+            stars=Array(120).fill().map(()=>({ x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*1.5, v:Math.random()*0.5 }));
+        }
+        function draw(){
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            ctx.fillStyle="rgba(255,120,160,0.9)";
+            stars.forEach(s=>{ ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill(); s.y-=s.v; if(s.y<0) s.y=canvas.height; });
+            requestAnimationFrame(draw);
+        }
+        initStars(); draw();
+
+        const shortMessage="Sharone, I built this because I wanted to say thank you for accepting to be my friend. Having you in my life means a lot to me, and I truly value the bond we have. Thank you for being such an amazing person and for the friendship we share. This is just a small way to show my appreciation for you! ✦";
+
+        function startEverything(){
+            document.getElementById('ui').style.display='none';
+            document.getElementById('letter').style.display='block';
+            const music=document.getElementById('music');
+            music.volume=0.7;
+            music.play().catch(()=>{});
+            let i=0;
+            function type(){
+                if(i<shortMessage.length){
+                    document.getElementById('message').innerHTML+=shortMessage.charAt(i);
+                    i++;
+                    setTimeout(type,35);
+                }
+            }
+            type();
+        }
+
+        function finalConfession(){
+            document.getElementById('letter').innerHTML=`
+                <h2 style="font-family:'Dancing Script'; color:#ff0054;">Sharone…</h2>
+                <p style="font-size: 1.1rem; line-height: 1.5;"> Thank you for being an incredible friend. I'm so glad we know each other. </p>
+                <div id="foreverDisplay"></div>
+                <p style="font-weight:800; color:#ff0054; margin-top: 10px;">— Your friend, Ivan ✦</p>
+            `;
+            const foreverTxt = "IVAN & SHARONE";
+            let j = 0;
+            function typeForever(){
+                if(j < foreverTxt.length){
+                    document.getElementById('foreverDisplay').innerHTML += foreverTxt.charAt(j);
+                    j++;
+                    setTimeout(typeForever, 80);
+                }
+            }
+            setTimeout(typeForever, 500);
+            for(let i=0;i<30;i++){
+                setTimeout(()=>{
+                    const heart=document.createElement("div");
+                    heart.className="heart";
+                    heart.innerHTML="❤️";
+                    heart.style.left=Math.random()*window.innerWidth+"px";
+                    document.body.appendChild(heart);
+                    setTimeout(()=>heart.remove(),4000);
+                },i*150);
+            }
+        }
+
+        function expandPhoto(el){
+            const expanded=el.classList.contains('expanded');
+            document.querySelectorAll('.photo-card').forEach(p=>p.classList.remove('expanded'));
+            if(!expanded){
+                el.classList.add('expanded');
+                document.getElementById('carousel').style.animationPlayState='paused';
+            }else{
+                el.classList.remove('expanded');
+                document.getElementById('carousel').style.animationPlayState='running';
+            }
+        }
+    </script>
+</body>
+</html>
